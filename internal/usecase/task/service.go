@@ -27,10 +27,19 @@ func (s *Service) Create(ctx context.Context, input CreateInput) (*taskdomain.Ta
 		return nil, err
 	}
 
+	var dueDate time.Time
+	if normalized.DueDate != "" {
+		dueDate, err = time.Parse("2006-01-02", normalized.DueDate)
+		if err != nil {
+			return nil, fmt.Errorf("%w: invalid due_date format, expected YYYY-MM-DD", ErrInvalidInput)
+		}
+	}
+
 	model := &taskdomain.Task{
 		Title:       normalized.Title,
 		Description: normalized.Description,
 		Status:      normalized.Status,
+		DueDate:     dueDate,
 	}
 	now := s.now()
 	model.CreatedAt = now
