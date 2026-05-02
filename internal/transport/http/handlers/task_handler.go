@@ -28,9 +28,16 @@ func (h *TaskHandler) Create(w http.ResponseWriter, r *http.Request) {
 	}
 
 	created, err := h.usecase.Create(r.Context(), taskusecase.CreateInput{
-		Title:       req.Title,
-		Description: req.Description,
-		Status:      req.Status,
+		Title:                   req.Title,
+		Description:             req.Description,
+		DueDate:                 req.DueDate,
+		IsRecurring:             req.IsRecurring,
+		RecurrenceType:          req.RecurrenceType,
+		RecurrenceInterval:      req.RecurrenceInterval,
+		RecurrenceDayOfMonth:    req.RecurrenceDayOfMonth,
+		RecurrenceSpecificDates: req.RecurrenceSpecificDates,
+		RecurrenceEvenOdd:       req.RecurrenceEvenOdd,
+		RecurrenceEndDate:       req.RecurrenceEndDate,
 	})
 	if err != nil {
 		writeUsecaseError(w, err)
@@ -70,9 +77,16 @@ func (h *TaskHandler) Update(w http.ResponseWriter, r *http.Request) {
 	}
 
 	updated, err := h.usecase.Update(r.Context(), id, taskusecase.UpdateInput{
-		Title:       req.Title,
-		Description: req.Description,
-		Status:      req.Status,
+		Title:                   req.Title,
+		Description:             req.Description,
+		DueDate:                 req.DueDate,
+		IsRecurring:             req.IsRecurring,
+		RecurrenceType:          req.RecurrenceType,
+		RecurrenceInterval:      req.RecurrenceInterval,
+		RecurrenceDayOfMonth:    req.RecurrenceDayOfMonth,
+		RecurrenceSpecificDates: req.RecurrenceSpecificDates,
+		RecurrenceEvenOdd:       req.RecurrenceEvenOdd,
+		RecurrenceEndDate:       req.RecurrenceEndDate,
 	})
 	if err != nil {
 		writeUsecaseError(w, err)

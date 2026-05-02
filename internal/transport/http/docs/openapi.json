@@ -165,29 +165,107 @@
             "type": "string",
             "example": "Collect release notes and check migrations"
           },
-          "status": {
+          "due_date": {
             "type": "string",
-            "enum": ["new", "in_progress", "done"],
-            "example": "new"
-          }
+            "format": "date",
+            "example": "2026-05-20"
+          },
+          "is_recurring": {
+            "type": "boolean",
+            "example": true,
+            "description": "Is this a recurring task?"
+            },
+            "recurrence_type": {
+            "type": "string",
+            "enum": ["daily", "monthly", "specific_dates", "even_odd"],
+            "example": "daily"
+            },
+            "recurrence_interval": {
+            "type": "integer",
+            "example": 2,
+            "description": "Every N days (for daily type)"
+            },
+            "recurrence_day_of_month": {
+            "type": "integer",
+            "example": 15,
+            "description": "Day of month (for monthly type)"
+            },
+            "recurrence_specific_dates": {
+            "type": "array",
+            "items": {"type": "string", "format": "date"},
+            "example": ["2026-05-10", "2026-05-20"]
+            },
+            "recurrence_even_odd": {
+            "type": "string",
+            "enum": ["even", "odd"],
+            "example": "even"
+            },
+            "recurrence_end_date": {
+            "type": "string",
+            "format": "date",
+            "example": "2026-12-31"
+            }
+          
         }
       },
       "UpdateTaskRequest": {
         "type": "object",
-        "required": ["title", "status"],
+        "description": "Use GET /api/v1/tasks/{id} to fetch the current task values, then send only fields that should be updated.",
+        "example": {
+          "title": "Prepare presentation",
+          "description": "Update slides and talking points",
+          "due_date": "2026-05-20",
+          "is_recurring": true,
+          "recurrence_type": "daily",
+          "recurrence_interval": 2,
+          "recurrence_day_of_month": 15,
+          "recurrence_specific_dates": ["2026-05-10", "2026-05-20"],
+          "recurrence_even_odd": "even",
+          "recurrence_end_date": "2026-06-20"
+        },
+        "required": ["title"],
         "properties": {
           "title": {
-            "type": "string",
-            "example": "Prepare release"
+            "type": "string"
           },
           "description": {
-            "type": "string",
-            "example": "Collect release notes and check migrations"
+            "type": "string"
           },
           "status": {
             "type": "string",
-            "enum": ["new", "in_progress", "done"],
-            "example": "in_progress"
+            "enum": ["new", "in_progress", "done"]
+          },
+          "due_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "is_recurring": {
+            "type": "boolean",
+            "description": "Is this a recurring task?"
+          },
+          "recurrence_type": {
+            "type": "string",
+            "enum": ["daily", "monthly", "specific_dates", "even_odd"]
+          },
+          "recurrence_interval": {
+            "type": "integer",
+            "description": "Every N days (for daily type)"
+          },
+          "recurrence_day_of_month": {
+            "type": "integer",
+            "description": "Day of month (for monthly type)"
+          },
+          "recurrence_specific_dates": {
+            "type": "array",
+            "items": {"type": "string", "format": "date"}
+          },
+          "recurrence_even_odd": {
+            "type": "string",
+            "enum": ["even", "odd"]
+          },
+          "recurrence_end_date": {
+            "type": "string",
+            "format": "date"
           }
         }
       },
@@ -205,6 +283,11 @@
             "enum": ["new", "in_progress", "done"],
             "example": "new"
           },
+          "due_date":{
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-05-20"
+          },
           "created_at": {
             "type": "string",
             "format": "date-time",
@@ -214,6 +297,45 @@
             "type": "string",
             "format": "date-time",
             "example": "2026-03-24T00:00:00Z"
+          },
+          "is_recurring": {
+            "type": "boolean",
+            "example": true
+          },
+          "recurrence_type": {
+            "type": "string",
+            "enum": ["daily", "monthly", "specific_dates", "even_odd"],
+            "example": "daily"
+          },
+          "recurrence_interval": {
+            "type": "integer",
+            "example": 2
+          },
+          "recurrence_day_of_month": {
+            "type": "integer",
+            "example": 15
+          },
+          "recurrence_specific_dates": {
+            "type": "array",
+            "items": { "type": "string", "format": "date" },
+            "example": ["2026-05-10", "2026-05-20"]
+          },
+          "recurrence_even_odd": {
+            "type": "string",
+            "enum": ["even", "odd"],
+            "example": "even"
+          },
+          "recurrence_end_date": {
+            "type": "string",
+            "format": "date",
+            "example": "2026-12-31"
+          },
+          "parent_task_id": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true,
+            "example": 1,
+            "description": "Parent task ID for child tasks. Null for parent tasks."
           }
         }
       },
